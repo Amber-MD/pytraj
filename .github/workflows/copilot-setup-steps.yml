@@ -1,0 +1,68 @@
+name: "Copilot Setup Steps"
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - .github/workflows/copilot-setup-steps.yml
+  pull_request:
+    paths:
+      - .github/workflows/copilot-setup-steps.yml
+
+jobs:
+  # The job name is required by Copilot.
+  copilot-setup-steps:
+    runs-on: ubuntu-latest
+    timeout-minutes: 59
+    permissions:
+      contents: read
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install system packages
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y g++ make gfortran libbz2-dev libblas-dev liblapack-dev libfftw3-dev libnetcdf-dev zlib1g-dev
+
+      - name: Get latest cpptraj commit
+        id: cpptraj
+        run: echo "hash=$(git ls-remote https://github.com/Amber-MD/cpptraj refs/heads/master | cut -f1)" >> "$GITHUB_OUTPUT"
+
+      - name: Cache libcpptraj
+        id: cache
+        uses: actions/cache@v4
+        with:
+          path: ~/cpptraj
+          key: ${{ runner.os }}-copilot-cpptraj-${{ steps.cpptraj.outputs.hash }}
+
+      - name: Build libcpptraj
+        if: steps.cache.outputs.cache-hit != 'true'
+        run: |
+          git clone --depth 1 https://github.com/Amber-MD/cpptraj "$HOME/cpptraj"
+          cd "$HOME/cpptraj"
+          yes | ./configure -shared -openmp gnu
+          make libcpptraj -j"$(nproc)"
+
+      - name: Build pytraj in place
+        run: |
+          python -m venv "$HOME/ptenv"
+          "$HOME/ptenv/bin/pip" install cython==3.2.1 numpy==2.2.1 pytest mock parmed setuptools
+          export CPPTRAJHOME="$HOME/cpptraj"
+          "$HOME/ptenv/bin/python" setup.py build_ext -i -j"$(nproc)"
+
+          # keep build outputs out of the agent's commits
+          printf '%s\n' 'pytraj/**/*.so' 'pytraj/**/*.cpp' 'pytraj/version.py' >> .git/info/exclude
+
+          echo "CPPTRAJHOME=$HOME/cpptraj" >> "$GITHUB_ENV"
+          echo "PYTHONPATH=$GITHUB_WORKSPACE" >> "$GITHUB_ENV"
+          echo "$HOME/ptenv/bin" >> "$GITHUB_PATH"
+
+      - name: Check the build
+        run: python -c "import pytraj as pt; print(pt.compute('radgyr', pt.datafiles.load_tz2()))"
