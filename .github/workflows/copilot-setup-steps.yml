@@ -31,7 +31,19 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y g++ make gfortran libbz2-dev libblas-dev liblapack-dev libfftw3-dev libnetcdf-dev zlib1g-dev
 
+      - name: Get latest cpptraj commit
+        id: cpptraj
+        run: echo "hash=$(git ls-remote https://github.com/Amber-MD/cpptraj refs/heads/master | cut -f1)" >> "$GITHUB_OUTPUT"
+
+      - name: Cache libcpptraj
+        id: cache
+        uses: actions/cache@v4
+        with:
+          path: ~/cpptraj
+          key: ${{ runner.os }}-copilot-cpptraj-${{ steps.cpptraj.outputs.hash }}
+
       - name: Build libcpptraj
+        if: steps.cache.outputs.cache-hit != 'true'
         run: |
           git clone --depth 1 https://github.com/Amber-MD/cpptraj "$HOME/cpptraj"
           cd "$HOME/cpptraj"
