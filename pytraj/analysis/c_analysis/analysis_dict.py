@@ -9,6 +9,10 @@ for key in allanalyses.__dict__.keys():
         # create dict of analysis objects
         ADICT[act.lower()] = allanalyses.__dict__[key]
 
+# cpptraj keywords that differ from the class name
+ADICT['cphstats'] = ADICT['constantphstats']
+ADICT['projectdata'] = ADICT['project']
+
 # make another dict to convert something like 'MolSurf' to 'molsurf'
 
 

@@ -4,6 +4,9 @@ pytraj change log
 
 Lastest change
 =============
+* add bindings for surftension, calcdiffusion, cphstats, evalplateau, mdance, projectdata and slope
+* `pt.compute` accepts cpptraj keywords filter, gfe, irspec, infraredspec, lipidscd, mindist, maxdist,
+  runavg, runningaverage, surftension and tordiff
 
 Features and bugfixs added (from May 2017)
 ------------------------------------------

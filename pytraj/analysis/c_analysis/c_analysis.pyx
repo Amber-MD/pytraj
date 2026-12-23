@@ -815,6 +815,84 @@ cdef class Analysis_State(Analysis):
         self.thisptr.Help()
 
 
+cdef class Analysis_CalcDiffusion(Analysis):
+    def __cinit__(self):
+        self.baseptr = <_Analysis*> new _Analysis_CalcDiffusion()
+        self.thisptr = <_Analysis_CalcDiffusion*> self.baseptr
+
+    def __dealloc__(self):
+        if self.baseptr is not NULL:
+            del self.baseptr
+
+    def help(self):
+        self.thisptr.Help()
+
+
+cdef class Analysis_ConstantPHStats(Analysis):
+    def __cinit__(self):
+        self.baseptr = <_Analysis*> new _Analysis_ConstantPHStats()
+        self.thisptr = <_Analysis_ConstantPHStats*> self.baseptr
+
+    def __dealloc__(self):
+        if self.baseptr is not NULL:
+            del self.baseptr
+
+    def help(self):
+        self.thisptr.Help()
+
+
+cdef class Analysis_EvalPlateau(Analysis):
+    def __cinit__(self):
+        self.baseptr = <_Analysis*> new _Analysis_EvalPlateau()
+        self.thisptr = <_Analysis_EvalPlateau*> self.baseptr
+
+    def __dealloc__(self):
+        if self.baseptr is not NULL:
+            del self.baseptr
+
+    def help(self):
+        self.thisptr.Help()
+
+
+cdef class Analysis_MDANCE(Analysis):
+    def __cinit__(self):
+        self.baseptr = <_Analysis*> new _Analysis_MDANCE()
+        self.thisptr = <_Analysis_MDANCE*> self.baseptr
+
+    def __dealloc__(self):
+        if self.baseptr is not NULL:
+            del self.baseptr
+
+    def help(self):
+        self.thisptr.Help()
+
+
+cdef class Analysis_Project(Analysis):
+    def __cinit__(self):
+        self.baseptr = <_Analysis*> new _Analysis_Project()
+        self.thisptr = <_Analysis_Project*> self.baseptr
+
+    def __dealloc__(self):
+        if self.baseptr is not NULL:
+            del self.baseptr
+
+    def help(self):
+        self.thisptr.Help()
+
+
+cdef class Analysis_Slope(Analysis):
+    def __cinit__(self):
+        self.baseptr = <_Analysis*> new _Analysis_Slope()
+        self.thisptr = <_Analysis_Slope*> self.baseptr
+
+    def __dealloc__(self):
+        if self.baseptr is not NULL:
+            del self.baseptr
+
+    def help(self):
+        self.thisptr.Help()
+
+
 cdef class Analysis_Hausdorff(Analysis):
     def __cinit__(self):
         self.baseptr = <_Analysis*> new _Analysis_Hausdorff()

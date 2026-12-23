@@ -308,7 +308,13 @@ cdef class ActionList:
 
         self.top = top if top is not None else self.top
 
-        _arglist = _get_arglist(command)
+        # cpptraj picks the min/max mode from the command name itself
+        if action in ('mindist', 'maxdist') and isinstance(command, str):
+            _arglist = ArgList(action + ' ' + command)
+            # mark the name as handled
+            _arglist.has_key(action.encode())
+        else:
+            _arglist = _get_arglist(command)
         # let ActionList free memory
         action_.own_memory = False
         status = self.thisptr.AddAction(action_.baseptr, _arglist.thisptr[0],
