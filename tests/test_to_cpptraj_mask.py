@@ -26,7 +26,3 @@ class Test(unittest.TestCase):
             aa_eq(
                 pt.tools.flatten(func(traj, mask=range(0, 7, 2))),
                 pt.tools.flatten(func(traj, mask="@1,3,5,7")))
-
-
-if __name__ == "__main__":
-    unittest.main()

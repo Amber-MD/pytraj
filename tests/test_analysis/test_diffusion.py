@@ -1,7 +1,5 @@
 #!/usr/bin/env python
 
-from __future__ import print_function
-import unittest
 import pytraj as pt
 from utils import fn
 from pytraj.testing import aa_eq
@@ -9,7 +7,7 @@ from pytraj.testing import aa_eq
 from utils import tz2_ortho_trajin, tz2_ortho_top
 
 
-class TestDiffusion(unittest.TestCase):
+class TestDiffusion:
     def test_diffusion(self):
         traj = pt.iterload(fn('tz2.ortho.nc'), fn('tz2.ortho.parm7'))
 
@@ -51,7 +49,3 @@ class TestDiffusion(unittest.TestCase):
                     aa_eq(data[key], saved_data[key])
                 else:
                     assert list(data[key]) == list(saved_data[key])
-
-
-if __name__ == "__main__":
-    unittest.main()

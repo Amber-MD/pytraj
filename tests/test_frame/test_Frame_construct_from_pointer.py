@@ -49,7 +49,3 @@ class Test(unittest.TestCase):
 
         # test rmsfit
         trajectory_t0.rmsfit(ref=0)
-
-
-if __name__ == "__main__":
-    unittest.main()

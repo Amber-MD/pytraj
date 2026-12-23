@@ -1,5 +1,4 @@
-from __future__ import print_function
-import unittest
+import pytest
 import pytraj as pt
 from utils import fn
 from pytraj.testing import aa_eq
@@ -15,8 +14,8 @@ mm_options = sander.gas_input(8)
 '''
 
 
-@unittest.skipIf(not has_sander, 'skip if not having sander')
-class TestSanderPmap(unittest.TestCase):
+@pytest.mark.skipif(not has_sander, reason='skip if not having sander')
+class TestSanderPmap:
     def test_sander_pmap_simple(self):
         traj = pt.iterload(fn('Tc5b.x'), fn('Tc5b.top'))
         fname = traj.top.filename
@@ -49,7 +48,3 @@ class TestSanderPmap(unittest.TestCase):
             aa_eq(
                 pt.tools.dict_to_ndarray(data_parallel),
                 pt.tools.dict_to_ndarray(data_serial))
-
-
-if __name__ == "__main__":
-    unittest.main()

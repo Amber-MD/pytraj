@@ -1,4 +1,3 @@
-import unittest
 import numpy as np
 from pytraj import *
 from pytraj import io as mdio
@@ -7,7 +6,7 @@ from pytraj.testing import aa_eq
 from utils import fn
 
 
-class Test(unittest.TestCase):
+class Test:
     def test_0(self):
         traj = mdio.iterload(fn('Tc5b.x'), fn('Tc5b.top'))
         frame = traj[0].copy()
@@ -26,12 +25,8 @@ class Test(unittest.TestCase):
 
         aa_eq(arr0, rmsd_save[1])
 
-    def test_0(self):
+    def test_frame_from_mask(self):
         traj = mdio.iterload(fn('Tc5b.x'), fn('Tc5b.top'))
         frame = traj[0].copy()
         frame.set_mass(traj.top)
         Frame(frame, traj.top("@CA"))
-
-
-if __name__ == "__main__":
-    unittest.main()

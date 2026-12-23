@@ -1,8 +1,7 @@
 #!/usr/bin/env python
 
-from __future__ import print_function
 import os
-import unittest
+import pytest
 
 import pytraj as pt
 from pytraj.testing import aa_eq
@@ -16,7 +15,7 @@ quit
 
 tleap = os.getenv("AMBERHOME", '') + '/bin/tleap'
 
-@unittest.skipUnless(os.path.exists(tleap), 'no tleap found')
+@pytest.mark.skipif(not os.path.exists(tleap), reason='no tleap found')
 def test_leap():
     traj = pt.io.load_leap(leapin)
     assert traj.n_atoms == 22

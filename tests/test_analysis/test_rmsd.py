@@ -368,7 +368,7 @@ class TestActionListRMSD(unittest.TestCase):
         aa_eq(standard_rmsd, rmsd4)
 
 
-class TestSymmRmsd(unittest.TestCase):
+class TestSymmRmsd:
     def test_symmrmsd(self):
         tyr_trajin = cpptraj_test_dir + '/Test_SymmRmsd/TYR.nc'
         tn = cpptraj_test_dir + '/Test_SymmRmsd/TYR.parm7'

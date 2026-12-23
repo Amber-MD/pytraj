@@ -1,14 +1,13 @@
 #!/usr/bin/env python
 
-import unittest
 import pytraj as pt
 from utils import fn
 from pytraj.testing import aa_eq
 from pytraj.utils.get_common_objects import super_dispatch
 
 
-class TestSuperDispatch(unittest.TestCase):
-    def setUp(self):
+class TestSuperDispatch:
+    def setup_method(self):
         self.traj = pt.iterload(fn('tz2.nc'), fn('tz2.parm7'))
 
     def test_naive(self):
@@ -63,7 +62,3 @@ class TestSuperDispatch(unittest.TestCase):
             aa_eq(
                 func(traj[frame_indices], mask=mask),
                 func(traj, mask=atom_indices, frame_indices=frame_indices))
-
-
-if __name__ == "__main__":
-    unittest.main()

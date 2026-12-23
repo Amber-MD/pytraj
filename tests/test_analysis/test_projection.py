@@ -1,7 +1,5 @@
 #!/usr/bin/env python
 
-from __future__ import print_function
-import unittest
 import numpy as np
 import pytraj as pt
 from utils import fn
@@ -28,7 +26,7 @@ crdaction CRD1 projection evecs MyEvecs !@H= out project.dat beg 1 end 2
 '''.format(fn('tz2.parm7'), fn('tz2.nc'))
 
 
-class TestProjection(unittest.TestCase):
+class TestProjection:
     def test_projection_for_pca(self):
         traj = pt.load(fn('tz2.nc'), fn('tz2.parm7'))
 
@@ -92,7 +90,3 @@ class TestProjection(unittest.TestCase):
         aa_eq(np.abs(state.data['Mode1'].values), np.abs(data[0]))
         aa_eq(np.abs(state.data['Mode2'].values), np.abs(data[1]))
         assert data.shape == (2, traj.n_frames)
-
-
-if __name__ == "__main__":
-    unittest.main()

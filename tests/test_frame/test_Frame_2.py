@@ -1,4 +1,3 @@
-import unittest
 import numpy as np
 import pytraj as pt
 from utils import fn
@@ -14,7 +13,7 @@ FRAME.xyz[:] = arr.reshape(N_ATOMS, 3)
 FRAME_orig = FRAME.copy()
 
 
-class TestFrame(unittest.TestCase):
+class TestFrame:
     def test_fit(self):
         traj = pt.iterload(fn('Tc5b.x'), fn('Tc5b.top'))
         trajnew = pt.iterload(
@@ -41,7 +40,3 @@ class TestFrame(unittest.TestCase):
         frame0 = traj[0]
         assert frame0[0, 2] == frame0.atom(0)[2]
         aa_eq(frame0[0, :], frame0.atom(0))
-
-
-if __name__ == "__main__":
-    unittest.main()

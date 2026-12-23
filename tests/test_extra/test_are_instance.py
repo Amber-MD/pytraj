@@ -1,6 +1,3 @@
-from __future__ import print_function
-import unittest
-
 from pytraj import io as mdio
 from pytraj.utils.check_and_assert import are_instance
 from pytraj import *

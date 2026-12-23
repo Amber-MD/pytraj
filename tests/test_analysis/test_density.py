@@ -1,7 +1,5 @@
 #!/usr/bin/env python
 
-from __future__ import print_function
-import unittest
 import numpy as np
 import pytraj as pt
 from utils import fn
@@ -9,7 +7,7 @@ from pytraj.testing import aa_eq
 import pytest
 
 
-class TestDensity(unittest.TestCase):
+class TestDensity:
     def test_density(self):
         rst7 = fn('DOPC.rst7')
         tn = fn('DOPC.parm7')
@@ -67,7 +65,3 @@ class TestDensity(unittest.TestCase):
         # test 'z' value
         saved_z_values = np.linspace(-24.1250, 23.8750, 193)
         aa_eq(density_data['z'], saved_z_values)
-
-
-if __name__ == "__main__":
-    unittest.main()

@@ -135,9 +135,8 @@ class TestNormalPmap(unittest.TestCase):
             aa_eq(radgyr_[0], saved_radgyr)
 
 
-@unittest.skipUnless(sys.platform.startswith('linux'), 'pmap for linux')
-class TestParallelMapForTrajectoryIteratorWithTransformation(
-        unittest.TestCase):
+@pytest.mark.skipif(not sys.platform.startswith('linux'), reason='pmap for linux')
+class TestParallelMapForTrajectoryIteratorWithTransformation:
     def test_trajectoryiterator_with_transformation(self):
         traj_on_disk = pt.iterload(fn('tz2.nc'), fn('tz2.parm7'))
         traj_on_mem = pt.load(fn('tz2.nc'), fn('tz2.parm7'))
@@ -152,8 +151,8 @@ class TestParallelMapForTrajectoryIteratorWithTransformation(
         aa_eq(pt.tools.dict_to_ndarray(rmsd0_dict), [rmsd1])
 
 
-@unittest.skipUnless(sys.platform.startswith('linux'), 'pmap for linux')
-class TestParallelMapForMatrix(unittest.TestCase):
+@pytest.mark.skipif(not sys.platform.startswith('linux'), reason='pmap for linux')
+class TestParallelMapForMatrix:
     def test_matrix_module(self):
         traj = pt.iterload(fn('tz2.nc'), fn('tz2.parm7'))
 
@@ -317,8 +316,8 @@ class TestParallelMapForAverageStructure(unittest.TestCase):
             aa_eq(frame.xyz, saved_xyz)
 
 
-@unittest.skipUnless(sys.platform.startswith('linux'), 'pmap for linux')
-class TestLoadBathPmap(unittest.TestCase):
+@pytest.mark.skipif(not sys.platform.startswith('linux'), reason='pmap for linux')
+class TestLoadBathPmap:
     def test_load_batch(self):
         '''just test ValueError
         '''
@@ -347,9 +346,9 @@ class TestFrameIndices(unittest.TestCase):
                       pt.tools.dict_to_ndarray(parallel_out_c_style))
 
 
-@unittest.skipUnless(sys.platform.startswith('linux'), 'pmap for linux')
-class TestCheckValidCommand(unittest.TestCase):
-    @unittest.skipIf(sys.version_info[:2] == (3, 8), 'Timeout on Python 3.8. Skip for now')
+@pytest.mark.skipif(not sys.platform.startswith('linux'), reason='pmap for linux')
+class TestCheckValidCommand:
+    @pytest.mark.skipif(sys.version_info[:2] == (3, 8), reason='Timeout on Python 3.8. Skip for now')
     def test_check_valid_command(self):
         from pytraj.parallel.base import check_valid_command
         assert check_valid_command([

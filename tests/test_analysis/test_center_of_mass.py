@@ -1,11 +1,9 @@
-from __future__ import print_function
 import pytraj as pt
 from utils import fn
-import unittest
 from pytraj.testing import aa_eq
 
 
-class Test(unittest.TestCase):
+class Test:
     def test_0(self):
         import numpy as np
 
@@ -25,7 +23,3 @@ class Test(unittest.TestCase):
         aa_eq(
             pt.center_of_geometry(traj, dtype='ndarray'),
             pt.center_of_geometry(traj2, dtype='ndarray'))
-
-
-if __name__ == "__main__":
-    unittest.main()

@@ -1,12 +1,10 @@
 #!/usr/bin/env python
-from __future__ import print_function
-import unittest
 import pytraj as pt
 from utils import fn
 from pytraj.testing import aa_eq
 
 
-class TestAtomicCorr(unittest.TestCase):
+class TestAtomicCorr:
     def test_atomiccorr(self):
         traj = pt.iterload(fn('tz2.nc'), fn('tz2.parm7'))
         state = pt.load_batch(traj, '''
@@ -25,7 +23,3 @@ class TestAtomicCorr(unittest.TestCase):
         arr_out_of_memory = pt.atomiccorr(traj(0, 8, 2), '@CA')
         arr_in_memory = pt.atomiccorr(traj[0:8:2], '@CA')
         aa_eq(arr_out_of_memory, arr_in_memory)
-
-
-if __name__ == "__main__":
-    unittest.main()

@@ -1,8 +1,6 @@
-from __future__ import print_function
 import numpy as np
 import pytraj as pt
 from utils import fn
-import unittest
 
 from pytraj import io as mdio
 from pytraj.testing import aa_eq
@@ -13,7 +11,7 @@ import pytest
 traj = mdio.iterload(fn('Tc5b.x'), fn('Tc5b.top'))
 
 
-class Test(unittest.TestCase):
+class Test:
     def test_0(self):
         _ds1 = pt.calc_dssp(traj[:5], dtype='dataset')
         ds1 = _ds1.grep('LYS')
@@ -51,7 +49,3 @@ class Test(unittest.TestCase):
             stack((dslist0, dslist2))
 
         stack((dslist0 for _ in range(3)))
-
-
-if __name__ == "__main__":
-    unittest.main()

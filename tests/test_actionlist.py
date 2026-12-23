@@ -1,6 +1,5 @@
 #!/usr/bin/env python
 
-import unittest
 import pytraj as pt
 import numpy as np
 import pytest

@@ -1,11 +1,9 @@
-from __future__ import print_function
-import unittest
 import pytraj as pt
 from utils import fn
 from pytraj.testing import aa_eq
 
 
-class Test(unittest.TestCase):
+class Test:
     def test_0(self):
         traj = pt.iterload(fn('Tc5b.x'), fn('Tc5b.top'))
 
@@ -64,7 +62,3 @@ class Test(unittest.TestCase):
         xyz = f0.xyz.copy()
         f1 = f0 / 10.
         aa_eq(f1.xyz, xyz / 10.)
-
-
-if __name__ == "__main__":
-    unittest.main()

@@ -21,7 +21,3 @@ class TestPipeline(unittest.TestCase):
                 'autoimage',
             ], frame_indices=[3, 5])
         aa_eq(pt.get_coordinates(fi), traj[[3, 5]].autoimage().xyz)
-
-
-if __name__ == "__main__":
-    unittest.main()

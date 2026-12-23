@@ -1,7 +1,5 @@
 #!/usr/bin/env python
-from __future__ import print_function
 import numpy as np
-import unittest
 import pytraj as pt
 from utils import fn
 from pytraj.testing import aa_eq
@@ -11,7 +9,7 @@ import pytest
 '''
 
 
-class TestDiagMatrix(unittest.TestCase):
+class TestDiagMatrix:
     def test_diagmatrix(self):
         traj = pt.iterload(fn('tz2.nc'), fn('tz2.parm7'))
 
@@ -68,7 +66,3 @@ class TestDiagMatrix(unittest.TestCase):
             mass=traj.top.mass[ca_indices])
         aa_eq(np.abs(state.data['mydiag'].eigenvalues), np.abs(eigenvalues))
         aa_eq(np.abs(state.data['mydiag'].eigenvectors), np.abs(eigenvectors))
-
-
-if __name__ == "__main__":
-    unittest.main()

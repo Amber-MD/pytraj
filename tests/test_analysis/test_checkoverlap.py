@@ -1,15 +1,13 @@
 #!/usr/bin/env python
 
-from __future__ import print_function
 import os
-import unittest
 import pytraj as pt
 from utils import fn
 from pytraj.testing import aa_eq
 from pytraj.testing import cpptraj_test_dir
 
 
-class TestCheckOverlap(unittest.TestCase):
+class TestCheckOverlap:
     def test_check_overlap(self):
         '''overlap checking
         '''
@@ -19,7 +17,3 @@ class TestCheckOverlap(unittest.TestCase):
 
         data = pt.check_overlap(traj, options='offset 0.7')
         aa_eq(data[0], [4])
-
-
-if __name__ == "__main__":
-    unittest.main()

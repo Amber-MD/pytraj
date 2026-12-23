@@ -1,6 +1,4 @@
 #!/usr/bin/env python
-from __future__ import print_function
-import unittest
 import numpy as np
 import pytraj as pt
 from pytraj.testing import aa_eq
@@ -9,7 +7,7 @@ from utils import fn
 import pytest
 
 
-class TestNastruct(unittest.TestCase):
+class TestNastruct:
     def test_nupars(self):
         pdb_fn = fn('Test_NAstruct/adh026.3.pdb')
         traj = pt.iterload(pdb_fn, pdb_fn)
@@ -132,7 +130,3 @@ class TestNastruct(unittest.TestCase):
         # grove
         aa_eq(nu.minor[1][0], [15.8, 15.8, 15.5], decimal=1)
         aa_eq(nu.major[1][0], [19.9, 20.8, 20.0], decimal=1)
-
-
-if __name__ == "__main__":
-    unittest.main()

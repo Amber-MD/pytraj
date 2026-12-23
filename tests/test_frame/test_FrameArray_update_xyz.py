@@ -32,7 +32,3 @@ class Test(unittest.TestCase):
 
         # timing
         np.empty((fa.n_frames, fa.n_atoms, 3))
-
-
-if __name__ == "__main__":
-    unittest.main()

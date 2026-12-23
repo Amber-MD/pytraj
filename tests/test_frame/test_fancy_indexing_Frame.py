@@ -43,7 +43,3 @@ class Test(unittest.TestCase):
         aa_eq(f0[20:100, 0], xyz[20:100, 0])
         aa_eq(f0[20:100, 1], xyz[20:100, 1])
         aa_eq(f0[20:100, 2], xyz[20:100, 2])
-
-
-if __name__ == "__main__":
-    unittest.main()

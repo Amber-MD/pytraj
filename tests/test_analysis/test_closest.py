@@ -1,7 +1,5 @@
 #!/usr/bin/env python
 
-from __future__ import print_function
-import unittest
 import numpy as np
 import pytraj as pt
 from utils import fn, outputname
@@ -9,7 +7,7 @@ from pytraj.testing import aa_eq
 import pytest
 
 
-class TestClosest(unittest.TestCase):
+class TestClosest:
     def test_closest(self):
         # raise if not has solvent
         traj0 = pt.iterload(
@@ -78,7 +76,3 @@ class TestClosest(unittest.TestCase):
             n_solvents=100,
             dtype='trajectory')
         aa_eq(state.data['mycrd'].xyz, t1.xyz)
-
-
-if __name__ == "__main__":
-    unittest.main()

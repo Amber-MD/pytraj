@@ -1,7 +1,7 @@
 #!/usr/bin/env python
 
 import sys
-import unittest
+import pytest
 import pytraj as pt
 from utils import fn
 from pytraj.testing import aa_eq
@@ -14,7 +14,7 @@ except ImportError:
     has_mpi4py = False
 
 
-@unittest.skipUnless(has_mpi4py, 'must have mpi4py')
+@pytest.mark.skipif(not has_mpi4py, reason='must have mpi4py')
 def test_mpi():
     comm = MPI.COMM_WORLD
 

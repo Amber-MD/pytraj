@@ -1,13 +1,11 @@
 #!/usr/bin/env python
 
-from __future__ import print_function
-import unittest
 import pytraj as pt
 from utils import fn
 from pytraj.testing import aa_eq
 
 
-class TestMultiVector(unittest.TestCase):
+class TestMultiVector:
     def test_multivector(self):
         traj = pt.iterload(fn('tz2.nc'), fn('tz2.parm7'))
         state = pt.load_batch(traj, '''
@@ -27,7 +25,3 @@ class TestMultiVector(unittest.TestCase):
             pt.multivector(
                 traj, resrange='3-7', names='name1 C name2 N',
                 dtype='ndarray'), cpp_data)
-
-
-if __name__ == "__main__":
-    unittest.main()

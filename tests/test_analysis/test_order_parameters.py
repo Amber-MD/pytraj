@@ -1,16 +1,15 @@
 #!/usr/bin/env python
-from __future__ import print_function
 import numpy as np
 import sys
-import unittest
+import pytest
 import pytraj as pt
 from utils import fn
 from pytraj.testing import aa_eq
 from pytraj.testing import cpptraj_test_dir
 
 
-class TestNHOrderParamters(unittest.TestCase):
-    @unittest.skipIf(sys.platform != 'linux', 'pmap for linux')
+class TestNHOrderParamters:
+    @pytest.mark.skipif(sys.platform != 'linux', reason='pmap for linux')
     def test_nh_paramters(self):
         parmfile = cpptraj_test_dir + '/Test_IRED/1IEE_A_prot.prmtop'
         trajfile = cpptraj_test_dir + '/Test_IRED/1IEE_A_test.mdcrd'
@@ -44,7 +43,3 @@ class TestNHOrderParamters(unittest.TestCase):
                 tcorr=8000.,
                 n_cores=n_cores)
             aa_eq(orders, saved_S2)
-
-
-if __name__ == "__main__":
-    unittest.main()

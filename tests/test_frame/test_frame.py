@@ -115,7 +115,3 @@ class TestFrame(unittest.TestCase):
         assert frame.force.shape == (304, 3)
         frame.force = None
         assert frame.force is None
-
-
-if __name__ == "__main__":
-    unittest.main()

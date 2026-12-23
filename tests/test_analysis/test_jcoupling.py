@@ -1,5 +1,4 @@
 import os
-import unittest
 import pytraj as pt
 from utils import fn
 from pytraj.testing import aa_eq, cpptraj_test_dir

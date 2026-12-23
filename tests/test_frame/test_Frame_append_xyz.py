@@ -10,7 +10,3 @@ class Test(unittest.TestCase):
         traj = pt.iterload(fn('Tc5b.x'), fn('Tc5b.top'))
         f0 = Frame()
         f0.append_xyz(traj[0]._buffer2d)
-
-
-if __name__ == "__main__":
-    unittest.main()

@@ -1,6 +1,5 @@
 #!/usr/bin/env python
 
-from __future__ import print_function
 import pytraj as pt
 from utils import fn
 from pytraj.testing import cpptraj_test_dir

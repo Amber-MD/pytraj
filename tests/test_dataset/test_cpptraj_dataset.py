@@ -1,7 +1,5 @@
 #!/usr/bin/env python
 
-from __future__ import print_function
-import unittest
 import numpy as np
 import pytraj as pt
 from pytraj.testing import aa_eq
@@ -33,8 +31,8 @@ crdaction CRD1 projection evecs MyEvecs !@H= out project.dat beg 1 end 2
 '''.format(fn('tz2.parm7'), fn('tz2.nc'))
 
 
-class TestCpptrajDatasetWithMathLib(unittest.TestCase):
-    def setUp(self):
+class TestCpptrajDatasetWithMathLib:
+    def setup_method(self):
         self.state = pt.datafiles.load_cpptraj_state(txt)
         self.state.run()
         self.traj = pt.iterload(tz2_trajin, tz2_top)
@@ -67,8 +65,8 @@ class TestCpptrajDatasetWithMathLib(unittest.TestCase):
         aa_eq(np.abs(modes.eigenvectors[1]), np.abs(np_eg[1][:, -2]))
 
 
-class TestCpptrajDatasetWithoutMathLib(unittest.TestCase):
-    def setUp(self):
+class TestCpptrajDatasetWithoutMathLib:
+    def setup_method(self):
         self.traj = pt.iterload(tz2_trajin, tz2_top)
 
     def test_DatasetDouble(self):
