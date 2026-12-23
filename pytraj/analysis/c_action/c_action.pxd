@@ -1092,3 +1092,13 @@ cdef extern from "Action_ToroidalDiffusion.h":
 
 cdef class Action_ToroidalDiffusion(Action):
     cdef _Action_ToroidalDiffusion* thisptr
+
+
+cdef extern from "Action_SurfaceTension.h":
+    cdef cppclass _Action_SurfaceTension "Action_SurfaceTension" (_Action) nogil:
+        _Action_SurfaceTension()
+        _DispatchObject * Alloc()
+        void Help()
+
+cdef class Action_SurfaceTension(Action):
+    cdef _Action_SurfaceTension* thisptr

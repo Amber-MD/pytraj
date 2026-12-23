@@ -29,6 +29,16 @@ def _get_adict():
     ADICT["symmrmsd"] = _ALL['Action_SymmetricRmsd']
     ADICT["hbond"] = _ALL['Action_HydrogenBond']
 
+    # cpptraj keywords that differ from the class name
+    ADICT["filter"] = _ALL['Action_FilterByData']
+    ADICT["gfe"] = _ALL['Action_GridFreeEnergy']
+    ADICT["irspec"] = ADICT["infraredspec"] = _ALL['Action_InfraredSpectrum']
+    ADICT["lipidscd"] = _ALL['Action_LipidOrder']
+    ADICT["mindist"] = ADICT["maxdist"] = _ALL['Action_MinMaxDist']
+    ADICT["runavg"] = ADICT["runningaverage"] = _ALL['Action_RunningAvg']
+    ADICT["surftension"] = _ALL['Action_SurfaceTension']
+    ADICT["tordiff"] = _ALL['Action_ToroidalDiffusion']
+
     return ADICT
 
 class ActionDict:
@@ -1444,6 +1454,20 @@ cdef class Action_Time(Action):
     def __cinit__(self):
         self.baseptr = <_Action*> new _Action_Time()
         self.thisptr = <_Action_Time*> self.baseptr
+        self.own_memory = True
+
+    def __dealloc__(self):
+        if self.baseptr is not NULL and self.own_memory:
+            del self.baseptr
+
+    def help(self):
+        self.thisptr.Help()
+
+
+cdef class Action_SurfaceTension(Action):
+    def __cinit__(self):
+        self.baseptr = <_Action*> new _Action_SurfaceTension()
+        self.thisptr = <_Action_SurfaceTension*> self.baseptr
         self.own_memory = True
 
     def __dealloc__(self):

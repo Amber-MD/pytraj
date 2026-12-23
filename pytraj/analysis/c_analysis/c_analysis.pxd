@@ -478,3 +478,63 @@ cdef extern from "Analysis_HausdorffDistance.h":
 
 cdef class Analysis_Hausdorff (Analysis):
     cdef _Analysis_Hausdorff* thisptr
+
+
+cdef extern from "Analysis_CalcDiffusion.h":
+    cdef cppclass _Analysis_CalcDiffusion "Analysis_CalcDiffusion" (_Analysis) nogil:
+        _Analysis_CalcDiffusion()
+        _DispatchObject * Alloc()
+        void Help()
+
+cdef class Analysis_CalcDiffusion (Analysis):
+    cdef _Analysis_CalcDiffusion* thisptr
+
+
+cdef extern from "Analysis_ConstantPHStats.h":
+    cdef cppclass _Analysis_ConstantPHStats "Analysis_ConstantPHStats" (_Analysis) nogil:
+        _Analysis_ConstantPHStats()
+        _DispatchObject * Alloc()
+        void Help()
+
+cdef class Analysis_ConstantPHStats (Analysis):
+    cdef _Analysis_ConstantPHStats* thisptr
+
+
+cdef extern from "Analysis_EvalPlateau.h":
+    cdef cppclass _Analysis_EvalPlateau "Analysis_EvalPlateau" (_Analysis) nogil:
+        _Analysis_EvalPlateau()
+        _DispatchObject * Alloc()
+        void Help()
+
+cdef class Analysis_EvalPlateau (Analysis):
+    cdef _Analysis_EvalPlateau* thisptr
+
+
+cdef extern from "Analysis_MDANCE.h":
+    cdef cppclass _Analysis_MDANCE "Analysis_MDANCE" (_Analysis) nogil:
+        _Analysis_MDANCE()
+        _DispatchObject * Alloc()
+        void Help()
+
+cdef class Analysis_MDANCE (Analysis):
+    cdef _Analysis_MDANCE* thisptr
+
+
+cdef extern from "Analysis_Project.h":
+    cdef cppclass _Analysis_Project "Analysis_Project" (_Analysis) nogil:
+        _Analysis_Project()
+        _DispatchObject * Alloc()
+        void Help()
+
+cdef class Analysis_Project (Analysis):
+    cdef _Analysis_Project* thisptr
+
+
+cdef extern from "Analysis_Slope.h":
+    cdef cppclass _Analysis_Slope "Analysis_Slope" (_Analysis) nogil:
+        _Analysis_Slope()
+        _DispatchObject * Alloc()
+        void Help()
+
+cdef class Analysis_Slope (Analysis):
+    cdef _Analysis_Slope* thisptr
