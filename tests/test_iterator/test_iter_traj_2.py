@@ -1,10 +1,9 @@
-import unittest
 import pytraj as pt
 from utils import fn
 from pytraj.testing import aa_eq
 
 
-class Test(unittest.TestCase):
+class Test:
     def test_0(self):
         traj = pt.iterload(fn('Tc5b.x'), fn('Tc5b.top'))
 
@@ -59,7 +58,3 @@ class Test(unittest.TestCase):
         for frame in traj[:].iterframe():
             count += 1
         aa_eq(frame.xyz, traj[-1].xyz)
-
-
-if __name__ == "__main__":
-    unittest.main()

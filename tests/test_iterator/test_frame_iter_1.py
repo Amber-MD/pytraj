@@ -1,9 +1,8 @@
-import unittest
 import pytraj as pt
 from utils import fn
 
 
-class TestIterator(unittest.TestCase):
+class TestIterator:
     def test_frame_iterator(self):
         traj = pt.iterload(fn('Tc5b.x'), fn('Tc5b.top'))
 
@@ -33,7 +32,3 @@ class TestIterator(unittest.TestCase):
 
         for frame in traj.iterframe(start=1, stop=traj.n_frames - 2, step=2):
             pass
-
-
-if __name__ == "__main__":
-    unittest.main()

@@ -1,11 +1,9 @@
 #!/usr/bin/env python
-from __future__ import print_function
-import unittest
 import pytraj as pt
 from utils import fn, tz2_trajin, tz2_top
 
 
-class TestDihedralCovarianceMatrix(unittest.TestCase):
+class TestDihedralCovarianceMatrix:
     # TODO: add assertion
 
     def test_dihcovar(self):
@@ -32,7 +30,3 @@ class TestDihedralCovarianceMatrix(unittest.TestCase):
 
         state.data['DIHMODES']
         # need to provide all dihedrals too?
-
-
-if __name__ == "__main__":
-    unittest.main()

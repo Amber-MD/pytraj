@@ -1,6 +1,4 @@
-from __future__ import print_function
 import sys
-import unittest
 from collections import OrderedDict
 import numpy as np
 import pytraj as pt
@@ -18,9 +16,9 @@ import pytest
 from utils import fn
 
 
-@unittest.skipUnless(sys.platform.startswith('linux'), 'pmap for linux')
-class TestNormalPmap(unittest.TestCase):
-    def setUp(self):
+@pytest.mark.skipif(not sys.platform.startswith('linux'), reason='pmap for linux')
+class TestNormalPmap:
+    def setup_method(self):
         self.traj = pt.iterload(fn('Tc5b.x'), fn('Tc5b.top'))
 
     def test_progress(self):
@@ -195,7 +193,7 @@ class TestParallelMapForMatrix:
 
 
 # @unittest.skipUnless(sys.platform.startswith('linux'), 'pmap for linux')
-class TestParallelMapForHbond(unittest.TestCase):
+class TestParallelMapForHbond:
     def test_pmap_hbond(self):
         traj = pt.iterload(fn('tz2.nc'), fn('tz2.parm7'))
         hbond_data_serial = pt.hbond(traj, dtype='dict')
@@ -211,7 +209,7 @@ class TestParallelMapForHbond(unittest.TestCase):
             # not support yet.
             pt.pmap(['radgyr', 'hbond'], traj, n_cores=3)
 
-    @unittest.skipIf(sys.version_info[:2] == (3, 8), 'Timeout on Python 3.8. Skip for now')
+    @pytest.mark.skipif(sys.version_info[:2] == (3, 8), reason='Timeout on Python 3.8. Skip for now')
     def test_pmap_hbond_with_solvent_bridge(self):
         for trajin_fn, parm_fn in [('tz2.ortho.nc', 'tz2.ortho.parm7'),
                                    ('tz2.truncoct.nc', 'tz2.truncoct.parm7')]:
@@ -235,9 +233,9 @@ class TestParallelMapForHbond(unittest.TestCase):
                     assert value.dtype == np.int32
 
 
-@unittest.skipUnless(sys.platform.startswith('linux'), 'pmap for linux')
-class TestCpptrajCommandStyle(unittest.TestCase):
-    @unittest.skipIf(sys.version_info[:2] == (3, 8), 'Timeout on Python 3.8. Skip for now')
+@pytest.mark.skipif(not sys.platform.startswith('linux'), reason='pmap for linux')
+class TestCpptrajCommandStyle:
+    @pytest.mark.skipif(sys.version_info[:2] == (3, 8), reason='Timeout on Python 3.8. Skip for now')
     def test_c_command_style(self):
         traj = pt.iterload(fn('tz2.nc'), fn('tz2.parm7'))
 
@@ -304,8 +302,8 @@ class TestCpptrajCommandStyle(unittest.TestCase):
             aa_eq(arr, pt.radgyr(traj))
 
 
-@unittest.skipUnless(sys.platform.startswith('linux'), 'pmap for linux')
-class TestParallelMapForAverageStructure(unittest.TestCase):
+@pytest.mark.skipif(not sys.platform.startswith('linux'), reason='pmap for linux')
+class TestParallelMapForAverageStructure:
     def test_pmap_average_structure(self):
         traj = pt.iterload(fn('tz2.nc'), fn('tz2.parm7'))
         saved_frame = pt.mean_structure(traj, '@CA')
@@ -325,8 +323,8 @@ class TestLoadBathPmap:
             _load_batch_pmap(n_cores=4, lines=['autoimage'], traj=None, dtype='dict', root=0, mode='xyz', ref=None)
 
 
-@unittest.skipUnless(sys.platform.startswith('linux'), 'pmap for linux')
-class TestFrameIndices(unittest.TestCase):
+@pytest.mark.skipif(not sys.platform.startswith('linux'), reason='pmap for linux')
+class TestFrameIndices:
     def test_frame_indices(self):
         traj = pt.iterload(fn('tz2.nc'), fn('tz2.parm7'))
 
@@ -402,8 +400,8 @@ class TestCheckValidCommand:
                 pt.pmap(word, traj, n_cores=2)
 
 
-@unittest.skipUnless(sys.platform.startswith('linux'), 'pmap for linux')
-class TestVolmap(unittest.TestCase):
+@pytest.mark.skipif(not sys.platform.startswith('linux'), reason='pmap for linux')
+class TestVolmap:
     def test_volmap(self):
         traj = pt.iterload(fn('tz2.ortho.nc'), fn('tz2.ortho.parm7'))
 
@@ -431,8 +429,8 @@ class TestVolmap(unittest.TestCase):
                 aa_eq(serial_out, parallel_out)
 
 
-@unittest.skipUnless(sys.platform.startswith('linux'), 'pmap for linux')
-class TestWorker(unittest.TestCase):
+@pytest.mark.skipif(not sys.platform.startswith('linux'), reason='pmap for linux')
+class TestWorker:
     def testworker_by_actlist(self):
         # just want to exercise all codes
         traj = pt.iterload(fn('tz2.nc'), fn('tz2.parm7'))
@@ -452,8 +450,8 @@ def change_10_atoms(traj):
         yield frame
 
 
-@unittest.skipUnless(sys.platform.startswith('linux'), 'pmap for linux')
-class TestInserNewFunction(unittest.TestCase):
+@pytest.mark.skipif(not sys.platform.startswith('linux'), reason='pmap for linux')
+class TestInserNewFunction:
     def test_insert_new_function(self):
         traj = pt.iterload(fn('tz2.nc'), fn('tz2.parm7'))
 
@@ -466,7 +464,3 @@ class TestInserNewFunction(unittest.TestCase):
             pt.radgyr, traj, n_cores=2, apply=change_10_atoms)
         data_serial = pt.radgyr(t0)
         aa_eq(data_parallel['RoG_00000'], data_serial)
-
-
-if __name__ == "__main__":
-    unittest.main()

@@ -1,4 +1,3 @@
-import unittest
 import pytraj as pt
 from utils import fn
 from pytraj.testing import aa_eq
@@ -22,7 +21,7 @@ def iter_me(obj, n_frames):
     assert idx + 1 == n_frames
 
 
-class TestIterFrameMaster(unittest.TestCase):
+class TestIterFrameMaster:
     def test_iter(self):
         traj = pt.iterload(fn('Tc5b.x'), fn('Tc5b.top'))
         fa = traj[:]
@@ -109,7 +108,7 @@ class TestIterFrameMaster(unittest.TestCase):
         aa_eq(t1.xyz[indices], traj[indices].xyz)
 
 
-class TestIterFrameFromArray(unittest.TestCase):
+class TestIterFrameFromArray:
     def test_iterframe_from_array(self):
         traj = pt.iterload(fn('Tc5b.x'), fn('Tc5b.top'))
 
@@ -136,7 +135,3 @@ class TestIterFrameFromArray(unittest.TestCase):
             aa_eq(f_traj.xyz, f_fi.xyz)
             aa_eq(f_fi.mass, f_traj.mass)
             aa_eq(f_fi.mass, traj.top.mass)
-
-
-if __name__ == "__main__":
-    unittest.main()

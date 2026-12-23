@@ -1,12 +1,10 @@
 #!/usr/bin/env python
-from __future__ import print_function
-import unittest
 import pytraj as pt
 from utils import fn
 from pytraj.testing import aa_eq
 
 
-class TestCrdFrames(unittest.TestCase):
+class TestCrdFrames:
     def test_crdframes(self):
         '''test crdframes in cpptraj
         '''
@@ -36,7 +34,3 @@ class TestCrdFrames(unittest.TestCase):
         rmsd_1 = pt.rmsd(traj2, ref=0, frame_indices=range(0, 30, 2))
         rmsd_crdframes = state.data[3].values
         aa_eq(rmsd_1, rmsd_crdframes)
-
-
-if __name__ == "__main__":
-    unittest.main()

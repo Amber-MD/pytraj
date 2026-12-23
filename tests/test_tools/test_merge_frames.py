@@ -1,10 +1,8 @@
-from __future__ import print_function
-import unittest
 import pytraj as pt
 from utils import fn
 
 
-class Test(unittest.TestCase):
+class Test:
     def test_0(self):
         pass
 
@@ -30,7 +28,3 @@ class Test(unittest.TestCase):
         big_frame = pt.tools.merge_frames([frame.copy() for frame in traj])
         assert pt.tools.rmsd(big_frame.xyz.flatten(),
                              pt.get_coordinates(traj).flatten()) < 1E-5
-
-
-if __name__ == "__main__":
-    unittest.main()

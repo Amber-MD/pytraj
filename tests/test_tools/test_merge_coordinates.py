@@ -1,10 +1,8 @@
-from __future__ import print_function
-import unittest
 import pytraj as pt
 from utils import fn
 
 
-class Test(unittest.TestCase):
+class Test:
     def test_0(self):
         # merge_coordinates
         pass
@@ -69,7 +67,3 @@ class Test(unittest.TestCase):
         # frame_iter: CA atoms
         # assert np.any(pt.tools.merge_frames(traj(mask='@CA')).xyz.flatten() ==
         #              pt.get_coordinates(traj(mask='@CA')).flatten())
-
-
-if __name__ == "__main__":
-    unittest.main()

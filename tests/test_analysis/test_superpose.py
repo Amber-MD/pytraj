@@ -1,5 +1,4 @@
 #!/usr/bin/env python
-import unittest
 import pytraj as pt
 from utils import fn
 from pytraj.testing import aa_eq
@@ -247,7 +246,3 @@ class TestAlign:
         traj_on_disk.superpose(ref=ref, mask='@CA')
 
         aa_eq(traj_on_mem.xyz, traj_on_disk.xyz)
-
-
-if __name__ == "__main__":
-    unittest.main()

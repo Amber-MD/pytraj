@@ -1,5 +1,3 @@
-from __future__ import print_function
-import unittest
 import itertools as it
 from pytraj import io
 
@@ -10,7 +8,7 @@ try not to get segmentation fault error (due to whatever freaking reason)
 traj = io.iterload(fn('Tc5b.x'), fn('Tc5b.top'))
 
 
-class Test(unittest.TestCase):
+class Test:
     def test_0_trajiter(self):
         traj = io.load_sample_data("tz2")
 
@@ -27,7 +25,3 @@ class Test(unittest.TestCase):
 
         # product
         it.product(traj, repeat=2)
-
-
-if __name__ == "__main__":
-    unittest.main()

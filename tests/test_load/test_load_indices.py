@@ -1,4 +1,3 @@
-import unittest
 import numpy as np
 import pytraj as pt
 from utils import fn
@@ -6,7 +5,7 @@ from pytraj import *
 from pytraj.testing import aa_eq
 
 
-class TestIndices(unittest.TestCase):
+class TestIndices:
     def test_slice(self):
 
         traj1 = TrajectoryIterator(filename=fn('Tc5b.x'), top=fn('Tc5b.top'))
@@ -70,7 +69,3 @@ class TestIndices(unittest.TestCase):
         traj = pt.iterload(filename=fn('Tc5b.x'), top=fn('Tc5b.top'))
         t0 = pt.load(traj.filename, traj.top.filename, mask='@CA')
         aa_eq(traj['@CA'].xyz, t0.xyz)
-
-
-if __name__ == "__main__":
-    unittest.main()

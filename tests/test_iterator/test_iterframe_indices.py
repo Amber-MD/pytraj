@@ -1,4 +1,3 @@
-from __future__ import print_function
 import pytraj as pt
 from utils import fn
 import numpy as np

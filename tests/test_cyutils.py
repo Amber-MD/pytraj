@@ -1,10 +1,8 @@
-from __future__ import print_function
-import unittest
 from pytraj.utils.cyutils import _int_array1d_like_to_memview
 from pytraj.utils.cyutils import _int_array2d_like_to_memview
 
 
-class Test(unittest.TestCase):
+class Test:
     def test_0(self):
         import numpy as np
         from array import array
@@ -53,7 +51,3 @@ class Test(unittest.TestCase):
         # range
         arr = _int_array1d_like_to_memview(range(100))
         assert (list(arr)) == list(range(100))
-
-
-if __name__ == "__main__":
-    unittest.main()

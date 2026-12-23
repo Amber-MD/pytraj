@@ -1,13 +1,11 @@
 #!/usr/bin/env python
 
-from __future__ import print_function
-import unittest
 import pytraj as pt
 from utils import fn
 from pytraj.testing import aa_eq
 
 
-class TestUnstrip(unittest.TestCase):
+class TestUnstrip:
     def test_unstrip(self):
         from pytraj.datasets import CpptrajDatasetList
 
@@ -30,7 +28,3 @@ class TestUnstrip(unittest.TestCase):
         actlist2.compute(traj)
         # make sure get correct radgyr after stripping all but CA atoms
         aa_eq(dslist2.values, pt.radgyr(traj, '@CA'))
-
-
-if __name__ == "__main__":
-    unittest.main()

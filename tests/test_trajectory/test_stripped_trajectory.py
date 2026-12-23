@@ -1,7 +1,5 @@
 #!/usr/bin/env python
 
-from __future__ import print_function, absolute_import
-import unittest
 import pytraj as pt
 from pytraj.testing import aa_eq
 from pytraj.testing import tempfolder

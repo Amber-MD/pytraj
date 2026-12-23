@@ -1,4 +1,3 @@
-import unittest
 import numpy as np
 import pytraj as pt
 from utils import fn
@@ -6,7 +5,7 @@ from pytraj.testing import aa_eq
 from pytraj.testing import aa_eq
 
 
-class Test(unittest.TestCase):
+class Test:
     def test_0(self):
         traj = pt.iterload(fn('Tc5b.x'), fn('Tc5b.top'))
         farray = traj[:]
@@ -132,7 +131,3 @@ class Test(unittest.TestCase):
         f0 = traj[-1]
         f0.strip(traj.top('!@CA'))
         aa_eq(f0.xyz, frame.xyz)
-
-
-if __name__ == "__main__":
-    unittest.main()

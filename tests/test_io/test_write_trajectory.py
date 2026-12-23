@@ -1,5 +1,3 @@
-from __future__ import print_function
-import unittest
 from glob import glob
 import pytraj as pt
 from pytraj.testing import aa_eq
@@ -8,8 +6,8 @@ from pytraj.utils import tempfolder
 from utils import fn
 
 
-class TestWriteTraj(unittest.TestCase):
-    def setUp(self):
+class TestWriteTraj:
+    def setup_method(self):
         self.traj = pt.load_sample_data('tz2')
 
     def test_regular(self):

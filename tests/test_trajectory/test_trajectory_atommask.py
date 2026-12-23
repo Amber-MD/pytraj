@@ -1,4 +1,3 @@
-import unittest
 
 import pytraj as pt
 from pytraj.testing import aa_eq
@@ -6,7 +5,7 @@ from pytraj.testing import aa_eq
 from utils import fn
 
 
-class Test(unittest.TestCase):
+class Test:
     def test_0(self):
         mask = "@CA"
         traj = pt.iterload(fn('Tc5b.x'), fn('Tc5b.top'))
@@ -35,7 +34,3 @@ class Test(unittest.TestCase):
         newtraj2 = traj[mask + ' :frame']
         aa_eq(newtraj2.xyz.flatten(), newtraj.xyz.flatten())
         aa_eq(newtraj2.xyz.flatten(), newtraj.xyz.flatten())
-
-
-if __name__ == "__main__":
-    unittest.main()

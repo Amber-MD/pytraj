@@ -1,13 +1,11 @@
 #!/usr/bin/env python
-from __future__ import print_function
-import unittest
 import pytraj as pt
 from utils import fn
 from pytraj.testing import aa_eq
 
 
-class TestMolsurf(unittest.TestCase):
-    def setUp(self):
+class TestMolsurf:
+    def setup_method(self):
         self.traj = pt.iterload(fn('tz2.nc'), fn('tz2.parm7'))
 
     def test_molsurf(self):
@@ -48,7 +46,3 @@ class TestMolsurf(unittest.TestCase):
         atom_indices = traj.top.select(":1-12")
         aa_eq(pt.surf(traj, ':1-12'), cpp_data)
         aa_eq(pt.surf(traj, atom_indices), cpp_data)
-
-
-if __name__ == "__main__":
-    unittest.main()

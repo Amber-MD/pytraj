@@ -1,7 +1,5 @@
 #!/usr/bin/env python
 
-from __future__ import print_function
-import unittest
 import pytraj as pt
 from utils import fn
 from pytraj.testing import aa_eq
@@ -10,7 +8,7 @@ from pytraj.testing import get_fn
 fn, tn = get_fn('tz2_dry')
 
 
-class TestActionList(unittest.TestCase):
+class TestActionList:
     def test_transform_trajectory_iterator(self):
 
         traj0 = pt.load(fn, tn)
@@ -132,7 +130,3 @@ class TestActionList(unittest.TestCase):
 
         aa_eq(data0, data2)
         aa_eq(data0, data1)
-
-
-if __name__ == "__main__":
-    unittest.main()

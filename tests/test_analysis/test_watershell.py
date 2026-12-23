@@ -1,4 +1,3 @@
-import unittest
 import pytraj as pt
 from utils import fn
 from pytraj.testing import aa_eq
@@ -19,7 +18,3 @@ class TestWatershell:
         # need to provide solute_mask
         with pytest.raises(ValueError):
             pt.watershell(traj)
-
-
-if __name__ == "__main__":
-    unittest.main()

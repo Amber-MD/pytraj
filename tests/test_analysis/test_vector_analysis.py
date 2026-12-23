@@ -1,7 +1,5 @@
 #!/usr/bin/env python
 
-from __future__ import print_function
-import unittest
 import os
 import numpy as np
 import pytraj as pt
@@ -15,7 +13,7 @@ from pytraj.analysis.c_action import c_action as CA
 import pytest
 
 
-class TestVectorAnalysisModule(unittest.TestCase):
+class TestVectorAnalysisModule:
     def test_vector_principal(self):
         traj = pt.iterload(fn('Tc5b.x'), fn('Tc5b.top'))
         pdata = pt.vector.principal(traj)
@@ -132,7 +130,3 @@ class TestVectorAnalysisModule(unittest.TestCase):
         aa_eq(data_vec_3, cpp_vectors)
         assert pt.tools.rmsd(matired.flatten(),
                              cpp_matired.values) < 1E-6, 'matired'
-
-
-if __name__ == "__main__":
-    unittest.main()

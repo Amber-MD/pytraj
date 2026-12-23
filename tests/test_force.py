@@ -1,13 +1,11 @@
 #!/usr/bin/env python
 
-from __future__ import print_function
-import unittest
 import pytraj as pt
 from utils import fn
 from pytraj.testing import cpptraj_test_dir
 
 
-class TestForce(unittest.TestCase):
+class TestForce:
     def test_nosegfault_for_force(self):
         fn = cpptraj_test_dir + '/Test_systemVF/systemVF.nc'
         tn = cpptraj_test_dir + '/Test_systemVF/systemVF.parm7'
@@ -15,7 +13,3 @@ class TestForce(unittest.TestCase):
 
         for f in traj:
             assert f.has_force(), 'must have force'
-
-
-if __name__ == "__main__":
-    unittest.main()

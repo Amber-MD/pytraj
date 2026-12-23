@@ -1,11 +1,9 @@
-from __future__ import print_function
-import unittest
 import pytraj as pt
 from utils import fn
 from pytraj.testing import aa_eq
 
 
-class Test(unittest.TestCase):
+class Test:
     def test_0(self):
         traj = pt.iterload(fn('Tc5b.x'), fn('Tc5b.top'))
 
@@ -44,7 +42,3 @@ class Test(unittest.TestCase):
         dih = pt.calc_phi(t0, resrange='4').values[0]
         assert abs(dih - 120) < 1E-3
         t0.save('test.pdb', options='model', overwrite=True)
-
-
-if __name__ == "__main__":
-    unittest.main()

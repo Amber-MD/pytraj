@@ -1,7 +1,5 @@
 #!/usr/bin/env python
-from __future__ import print_function
 import os
-import unittest
 import pytraj as pt
 from utils import fn
 from pytraj.testing import aa_eq
@@ -45,7 +43,7 @@ command_list = command_list + [
 ]
 
 
-class TestMatrixConprehensive(unittest.TestCase):
+class TestMatrixConprehensive:
     def test_matrix(self):
         import numpy as np
         from pytraj import ArgList
@@ -88,7 +86,3 @@ class TestMatrixConprehensive(unittest.TestCase):
             # only take byres datasets
             saved_matbyres = state_byres.data[[1, 3]].values
             aa_eq(byres_arr, saved_matbyres)
-
-
-if __name__ == "__main__":
-    unittest.main()
