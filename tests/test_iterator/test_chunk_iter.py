@@ -1,4 +1,3 @@
-import unittest
 import pytraj as pt
 from utils import fn
 from pytraj import *
@@ -9,7 +8,7 @@ from pytraj.datasets.datasetlist import CpptrajDatasetList
 import numpy as np
 
 
-class Test(unittest.TestCase):
+class Test:
     def test_0(self):
         dslist = CpptrajDatasetList()
         traj = mdio.iterload(fn('Tc5b.x'), fn('Tc5b.top'))
@@ -59,7 +58,3 @@ class Test(unittest.TestCase):
         rmsd0 = pt.rmsd(traj.iterchunk(3), ref=traj[-1], top=traj.top)
         rmsd1 = pt.rmsd(traj, ref=-1)
         aa_eq(rmsd0, rmsd1)
-
-
-if __name__ == "__main__":
-    unittest.main()

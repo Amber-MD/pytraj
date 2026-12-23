@@ -1,4 +1,3 @@
-import unittest
 from pytraj import *
 import pytraj as pt
 from utils import fn

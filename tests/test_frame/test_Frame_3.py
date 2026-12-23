@@ -1,4 +1,3 @@
-import unittest
 import pytraj as pt
 from utils import fn
 from pytraj.testing import aa_eq
@@ -6,7 +5,7 @@ from pytraj import io as mdio
 import numpy as np
 
 
-class Test(unittest.TestCase):
+class Test:
     def test_0(self):
         traj = mdio.iterload(fn('Tc5b.x'), fn('Tc5b.top'))
         frame0 = traj[0]
@@ -48,7 +47,3 @@ class Test(unittest.TestCase):
         frame1 = frame0.copy()
         frame1 += frame1
         aa_eq(2 * frame0.xyz[0], frame1.xyz[0])
-
-
-if __name__ == "__main__":
-    unittest.main()

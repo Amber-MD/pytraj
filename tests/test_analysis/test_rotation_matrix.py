@@ -1,7 +1,5 @@
 #!/usr/bin/env python
-from __future__ import print_function
 import os
-import unittest
 import pytraj as pt
 from pytraj.testing import aa_eq, tempfolder
 
@@ -9,8 +7,8 @@ from pytraj.testing import aa_eq, tempfolder
 from utils import fn
 
 
-class TestRotationMatrix(unittest.TestCase):
-    def setUp(self):
+class TestRotationMatrix:
+    def setup_method(self):
         self.traj = pt.iterload(fn("tz2.nc"), fn("tz2.parm7"))
         cm_avg = '''
         average avg.pdb

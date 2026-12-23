@@ -1,7 +1,5 @@
 #!/usr/bin/env python
 
-from __future__ import print_function
-import unittest
 import numpy as np
 import pytraj as pt
 from utils import fn
@@ -15,8 +13,8 @@ from pytraj import all_actions, c_action
 import pytest
 
 
-class TestExtraCoverage(unittest.TestCase):
-    def setUp(self):
+class TestExtraCoverage:
+    def setup_method(self):
         self.traj = pt.iterload(fn('tz2.nc'), fn('tz2.parm7'))
 
     def test_datafiles(self):
@@ -73,7 +71,3 @@ class TestExtraCoverage(unittest.TestCase):
             # passing a wrong class
             all_actions.do_action(
                 self.traj, command='', action_class=pt.Trajectory)
-
-
-if __name__ == "__main__":
-    unittest.main()

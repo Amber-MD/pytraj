@@ -1,5 +1,4 @@
 import numpy as np
-import unittest
 
 from pytraj.math import Matrix_3x3
 from numpy.testing import assert_almost_equal as aa_eq_np
@@ -14,7 +13,7 @@ def eq_np_to_mat(npmat, mymat):
     assert np.any(npmat == mymat.to_ndmatrix()) == True
 
 
-class TestMatrix_3x3(unittest.TestCase):
+class TestMatrix_3x3:
     def test_construct(self):
         from pytraj.math import Matrix_3x3 as M
 
@@ -76,7 +75,3 @@ class TestMatrix_3x3(unittest.TestCase):
         assert np.any(npmat == mat_as_ndmatrix) == True
 
         v1np = np.asarray(v1[:]).reshape(3, 1)
-
-
-if __name__ == "__main__":
-    unittest.main()

@@ -1,11 +1,9 @@
-from __future__ import print_function
-import unittest
 import pytraj as pt
 from utils import fn
 from pytraj.testing import aa_eq
 
 
-class Test(unittest.TestCase):
+class Test:
     def test_0(self):
         traj = pt.iterload(fn('Tc5b.x'), fn('Tc5b.top'))
         f0 = traj[0]
@@ -43,7 +41,3 @@ class Test(unittest.TestCase):
         aa_eq(f0[20:100, 0], xyz[20:100, 0])
         aa_eq(f0[20:100, 1], xyz[20:100, 1])
         aa_eq(f0[20:100, 2], xyz[20:100, 2])
-
-
-if __name__ == "__main__":
-    unittest.main()

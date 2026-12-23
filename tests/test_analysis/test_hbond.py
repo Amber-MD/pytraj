@@ -1,13 +1,11 @@
-from __future__ import print_function
 import pytraj as pt
 from utils import fn
 import numpy as np
-import unittest
 from pytraj.testing import aa_eq
 import pytest
 
 
-class TestSearchHbonds(unittest.TestCase):
+class TestSearchHbonds:
     def test_hbond_general(self):
         traj = pt.iterload(fn('DPDP.nc'), fn('DPDP.parm7'))
         dslist = pt.search_hbonds(traj, dtype='dataset')
@@ -86,7 +84,3 @@ class TestSearchHbonds(unittest.TestCase):
         assert saved_donor_acceptors == donor_acceptors, 'saved_donor_acceptors'
 
         aa_eq(hb.total_solute_hbonds(), hb.data['total_solute_hbonds'])
-
-
-if __name__ == "__main__":
-    unittest.main()

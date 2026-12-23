@@ -1,5 +1,3 @@
-from __future__ import print_function
-import unittest
 import pytraj as pt
 from pytraj.testing import aa_eq, tempfolder, load_cpptraj_reference_data
 

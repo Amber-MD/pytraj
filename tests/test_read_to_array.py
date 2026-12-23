@@ -1,5 +1,3 @@
-from __future__ import print_function
-import unittest
 import pytraj as pt
 from utils import fn
 from pytraj.testing import aa_eq
@@ -23,12 +21,8 @@ expected_result = np.array(
     dtype='f8')
 
 
-class Test(unittest.TestCase):
+class Test:
     def test_0(self):
         arr = pt.tools.read_to_array(fn('floBF-resp.chg'))
         assert arr.shape == (84, )
         aa_eq(arr, expected_result)
-
-
-if __name__ == "__main__":
-    unittest.main()

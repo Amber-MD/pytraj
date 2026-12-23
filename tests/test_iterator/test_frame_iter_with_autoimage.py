@@ -1,12 +1,10 @@
-from __future__ import print_function
-import unittest
 from pytraj import *
 import pytraj as pt
 from utils import fn
 from pytraj.testing import aa_eq
 
 
-class Test(unittest.TestCase):
+class Test:
     def test_0(self):
         traj = pt.iterload(fn('tz2.ortho.nc'), fn('tz2.ortho.parm7'))
 
@@ -57,7 +55,3 @@ class Test(unittest.TestCase):
         aa_eq(fa3.xyz, fa4.xyz)
         for f0, f1 in zip(fa3, fa4):
             assert f0.rmsd_nofit(f1) < 1E-7
-
-
-if __name__ == "__main__":
-    unittest.main()

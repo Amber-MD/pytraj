@@ -1,7 +1,5 @@
 #!/usr/bin/env python
 
-from __future__ import print_function
-import unittest
 import pytraj as pt
 from utils import fn
 from pytraj.testing import aa_eq
@@ -16,7 +14,7 @@ pucker p3-cp :3@C1' :3@C2' :3@C3' :3@C4' :3@O4' cremer
 '''
 
 
-class TestPucker(unittest.TestCase):
+class TestPucker:
     '''TestPucker
     '''
 
@@ -33,7 +31,3 @@ class TestPucker(unittest.TestCase):
         # resrange=None
         data_full_residues = pt.pucker(traj, resrange=None)
         aa_eq(data_full_residues[:3].values, data_altona[:3].values)
-
-
-if __name__ == "__main__":
-    unittest.main()

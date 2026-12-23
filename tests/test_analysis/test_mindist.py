@@ -1,11 +1,9 @@
-from __future__ import print_function
-import unittest
 import pytraj as pt
 from utils import fn
 from pytraj.testing import aa_eq
 
 
-class Test(unittest.TestCase):
+class Test:
     def test_0(self):
         from itertools import product
         import numpy as np
@@ -25,7 +23,3 @@ class Test(unittest.TestCase):
         d0 = pt.mindist(traj, [[0, 1], [2, 3]])
         d1 = pt.mindist(traj, '@1,2 @3,4')
         aa_eq(d0, d1)
-
-
-if __name__ == "__main__":
-    unittest.main()

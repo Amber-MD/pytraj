@@ -1,12 +1,9 @@
-from __future__ import print_function
-import unittest
-
 import pytraj as pt
 from utils import fn
 from pytraj.testing import aa_eq
 
 
-class Test(unittest.TestCase):
+class Test:
     def test_0(self):
         import numpy as np
         from pytraj import dihedral_analysis as da
@@ -29,7 +26,3 @@ class Test(unittest.TestCase):
 
         for key in dslist1.keys():
             aa_eq(dslist1[key].values, arr3[key])
-
-
-if __name__ == "__main__":
-    unittest.main()

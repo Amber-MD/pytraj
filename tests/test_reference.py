@@ -1,6 +1,4 @@
 #!/usr/bin/env python
-from __future__ import print_function
-import unittest
 import pytraj as pt
 from utils import fn
 from pytraj.testing import aa_eq
@@ -8,7 +6,7 @@ from pytraj.testing import aa_eq
 '''
 
 
-class TestReferenceFrame(unittest.TestCase):
+class TestReferenceFrame:
     def test_reference(self):
         traj = pt.iterload(fn('tz2.nc'), fn('tz2.parm7'))
 
@@ -38,7 +36,3 @@ class TestReferenceFrame(unittest.TestCase):
         dslist[-1].add_frame(ref)
         act('myrmsd refindex 0 @CA', traj, top=traj.top, dslist=dslist)
         aa_eq(pt.rmsd(traj, ref=traj[2], mask='@CA'), dslist[-1].values)
-
-
-if __name__ == "__main__":
-    unittest.main()

@@ -1,5 +1,4 @@
 import numpy as np
-import unittest
 import pytraj as pt
 from pytraj import Topology, Trajectory, Atom
 from pytraj.core.elements import mass_atomic_number_dict
@@ -14,7 +13,7 @@ TRAJ = Trajectory(fn("Tc5b.x"), fn("Tc5b.top"))
 tc5b_top = fn('Tc5b.top')
 
 
-class TestTopology(unittest.TestCase):
+class TestTopology:
     def test_empty_top(self):
         top = Topology()
         assert top.is_empty() == True
@@ -165,10 +164,10 @@ def test_toplogy_mass():
     aa_eq(top.mass, mlist)
 
 
-class TestNewTopologyAPI(unittest.TestCase):
+class TestNewTopologyAPI:
     """Test cases for new Topology API methods from cpptraj"""
 
-    def setUp(self):
+    def setup_method(self):
         self.top = pt.load_topology(fn('Tc5b.top'))
         self.tz2_top = pt.load_topology(fn('tz2.parm7'))
 

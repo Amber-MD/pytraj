@@ -1,7 +1,5 @@
 #!/usr/bin/env python
 
-from __future__ import print_function
-import unittest
 import pytraj as pt
 from utils import fn
 from pytraj.testing import cpptraj_test_dir
@@ -26,7 +24,7 @@ trajin = lines[2].split()[-1]
 short_cm = ' '.join(lines[-1].split()[1:])
 
 
-class TestRotdif(unittest.TestCase):
+class TestRotdif:
 
     # @unittest.skip("cpptraj rotdif does not dump data to DatasetList yet")
     def test_rotdif(self):

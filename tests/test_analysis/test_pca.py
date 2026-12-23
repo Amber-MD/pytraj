@@ -1,7 +1,5 @@
 #!/usr/bin/env python
 
-from __future__ import print_function
-import unittest
 import numpy as np
 import pytraj as pt
 from utils import fn
@@ -11,7 +9,7 @@ import pytest
 from utils import tz2_trajin, tz2_top
 
 
-class TestPCA(unittest.TestCase):
+class TestPCA:
     def test_pca_noref(self):
         '''test_pca_noref: no reference
 
@@ -296,5 +294,3 @@ class TestPCA(unittest.TestCase):
         # Eigenvectors should be orthonormal (dot product check)
         dot_product = np.abs(np.dot(eigenvectors[0], eigenvectors[1]))
         assert dot_product < 0.1, "Eigenvectors should be nearly orthogonal"
-if __name__ == "__main__":
-    unittest.main()

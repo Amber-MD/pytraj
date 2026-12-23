@@ -1,5 +1,4 @@
 #!/usr/bin/env python
-import unittest
 import numpy as np
 import pytraj as pt
 from utils import fn
@@ -10,7 +9,7 @@ from pytraj import mean_structure
 import pytest
 
 
-class TestAverageFrame(unittest.TestCase):
+class TestAverageFrame:
     def test_comprehensive(self):
         traj = pt.iterload(fn('Tc5b.x'), fn('Tc5b.top'))
         # make sure we DO reproducing cpptraj output
@@ -118,7 +117,3 @@ class TestAverageFrame(unittest.TestCase):
         aa_eq(avg_0.xyz, avg_1.xyz)
         aa_eq(avg_0.xyz, avg_2.xyz)
         aa_eq(avg_0.xyz, avg_3.xyz)
-
-
-if __name__ == "__main__":
-    unittest.main()

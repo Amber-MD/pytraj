@@ -1,5 +1,4 @@
 #!/usr/bin/env python
-import unittest
 import numpy as np
 import pytraj as pt
 from utils import fn
@@ -13,7 +12,7 @@ def print_name(func):
     return func
 
 
-class TestDSSP(unittest.TestCase):
+class TestDSSP:
     @print_name
     def test_vs_cpptraj(self):
         traj = pt.iterload(fn('Tc5b.x'), fn('Tc5b.top'))
@@ -54,7 +53,3 @@ class TestDSSP(unittest.TestCase):
                 np.array(allatoms_dssp[res.first_atom_index:
                                        res.last_atom_index]) == (
                                            np.array(allresidues_dssp[idx])))
-
-
-if __name__ == "__main__":
-    unittest.main()

@@ -1,15 +1,13 @@
 #!/usr/bin/env python
 
-from __future__ import print_function
 import os
-import unittest
 import pytraj as pt
 from utils import fn
 from pytraj.testing import aa_eq
 from pytraj.testing import cpptraj_test_dir
 
 
-class TestRandomizeIons(unittest.TestCase):
+class TestRandomizeIons:
     def test_randomize_ions(self):
         fn = os.path.join(cpptraj_test_dir, 'Test_RandomizeIons',
                           'adh206.tip3p.rst7.gz')
@@ -31,7 +29,3 @@ class TestRandomizeIons(unittest.TestCase):
             overlap=3.0,
             seed=1)
         aa_eq(traj_mut.xyz, saved_traj.xyz, decimal=2)
-
-
-if __name__ == "__main__":
-    unittest.main()

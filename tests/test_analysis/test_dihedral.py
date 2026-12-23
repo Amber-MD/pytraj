@@ -1,5 +1,3 @@
-from __future__ import print_function
-import unittest
 import pytraj as pt
 
 import pytraj as pt
@@ -9,7 +7,7 @@ from utils import fn, tc5b_top, tc5b_trajin
 import pytest
 
 
-class TestDihedral(unittest.TestCase):
+class TestDihedral:
     def test_dihedral(self):
         import numpy as np
         traj = pt.iterload(fn('Tc5b.x'), fn('Tc5b.top'))
@@ -53,7 +51,3 @@ class TestDihedral(unittest.TestCase):
         # raise
         with pytest.raises(ValueError):
             pt.dihedrals(traj, [[0, 3, 2]])
-
-
-if __name__ == "__main__":
-    unittest.main()

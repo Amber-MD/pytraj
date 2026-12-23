@@ -1,5 +1,4 @@
 import os
-import unittest
 import pytraj as pt
 from utils import fn
 
@@ -8,7 +7,7 @@ from pytraj.testing import aa_eq, cpptraj_test_dir
 from pytraj.utils.tools import rmsd_1darray
 
 
-class TestRegular(unittest.TestCase):
+class TestRegular:
     def test_1(self):
         traj = pt.iterload(fn('tz2.truncoct.nc'), fn('tz2.truncoct.parm7'))
         f0 = traj[0]

@@ -1,5 +1,3 @@
-from __future__ import print_function
-import unittest
 import numpy as np
 import pytraj as pt
 from utils import fn
@@ -7,7 +5,7 @@ from pytraj.testing import aa_eq
 from pytraj.testing import cpptraj_test_dir
 
 
-class TestAtomicFluct(unittest.TestCase):
+class TestAtomicFluct:
     def test_bfactors(self):
         traj = pt.iterload(fn('tz2.nc'), fn('tz2.parm7'))
         iter_options = {'start': 9, 'stop': 30, 'step': 2}

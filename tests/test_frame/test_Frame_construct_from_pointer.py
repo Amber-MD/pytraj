@@ -1,12 +1,10 @@
-from __future__ import print_function
-import unittest
 import pytraj as pt
 from utils import fn
 from pytraj.testing import aa_eq
 from pytraj import *
 
 
-class Test(unittest.TestCase):
+class Test:
     def test_0(self):
         traj = pt.iterload(fn('Tc5b.x'), fn('Tc5b.top'))
 
@@ -49,7 +47,3 @@ class Test(unittest.TestCase):
 
         # test rmsfit
         trajectory_t0.rmsfit(ref=0)
-
-
-if __name__ == "__main__":
-    unittest.main()

@@ -1,8 +1,6 @@
 #!/usr/bin/env python
-from __future__ import print_function
 
 import sys
-import unittest
 import doctest
 import pytraj as pt
 from utils import fn
@@ -41,7 +39,7 @@ def get_total_errors(modules):
 
 
 @pytest.mark.skip(reason="Outputs are sensitive to the formating from different numpy versions")
-class TestDoc(unittest.TestCase):
+class TestDoc:
     '''testing for light modules
     '''
 

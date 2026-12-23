@@ -1,6 +1,5 @@
-from __future__ import print_function
 import os
-import unittest
+import pytest
 import pytraj as pt
 from utils import fn
 from pytraj.testing import amberhome, aa_eq
@@ -27,9 +26,9 @@ if not amberhome:
     print('amberhome', amberhome)
 
 
-@unittest.skipIf(not has_sander, 'skip if not having sander')
-class TestSander(unittest.TestCase):
-    @unittest.skipIf(not amberhome, 'skip since there is no AMBERHOME')
+@pytest.mark.skipif(not has_sander, reason='skip if not having sander')
+class TestSander:
+    @pytest.mark.skipif(not amberhome, reason='skip since there is no AMBERHOME')
     def test_GB(self):
         # compare to saved test: GB
         topfile = os.path.join(amberhome, "test/gb7_trx/prmtop_an")
@@ -76,7 +75,7 @@ class TestSander(unittest.TestCase):
         assert edict == edict4
         assert sorted(dslist.to_dict()) == sorted(edict)
 
-    @unittest.skipIf(not amberhome, 'skip since there is no AMBERHOME')
+    @pytest.mark.skipif(not amberhome, reason='skip since there is no AMBERHOME')
     def test_PME(self):
         # compare to saved test: PME
         topfile = os.path.join(amberhome, "test/4096wat/prmtop")
@@ -89,7 +88,7 @@ class TestSander(unittest.TestCase):
         assert_close(edict['vdw'][0], 6028.9517, tol=3E-4)
         assert_close(edict['elec'][0], -45371.5995, tol=3E-4)
 
-    @unittest.skipIf(not amberhome, 'skip since there is no AMBERHOME')
+    @pytest.mark.skipif(not amberhome, reason='skip since there is no AMBERHOME')
     def test_PME_with_energy_decompositionr(self):
         # compare to saved test: PME
         topfile = os.path.join(amberhome, "test/4096wat/prmtop")
@@ -102,7 +101,7 @@ class TestSander(unittest.TestCase):
         assert_close(edict['vdw'][0], 6028.9517, tol=3E-4)
         assert_close(edict['elec'][0], -45371.5995, tol=3E-4)
 
-    @unittest.skipIf(not amberhome, 'skip since there is no AMBERHOME')
+    @pytest.mark.skipif(not amberhome, reason='skip since there is no AMBERHOME')
     def test_GB_QMMM(self):
         # compare to saved test: GB + QMMM
         topfile = os.path.join(amberhome, "test/qmmm2/lysine_PM3_qmgb2/prmtop")
@@ -130,7 +129,7 @@ class TestSander(unittest.TestCase):
         assert_close(edict['gb'][0], -80.1406, tol=3E-4)
         assert_close(edict['scf'][0], -11.9100, tol=3E-4)
 
-    @unittest.skipIf(not amberhome, 'skip since there is no AMBERHOME')
+    @pytest.mark.skipif(not amberhome, reason='skip since there is no AMBERHOME')
     def test_PME_QMMM(self):
         # compare to saved test: PME + QMMM
         topfile = os.path.join(amberhome,
@@ -159,7 +158,7 @@ class TestSander(unittest.TestCase):
         assert_close(edict['elec'][0], -7409.7167, tol=3E-4)
         assert_close(edict['scf'][0], -37.1277, tol=3E-4)
 
-    @unittest.skipIf(not amberhome, 'skip since there is no AMBERHOME')
+    @pytest.mark.skipif(not amberhome, reason='skip since there is no AMBERHOME')
     def test_gbneck2nu(self):
         # compare to saved test: GBneck2nu
         topfile = os.path.join(amberhome, "test/gbneck2nu/1hji/prmtop")
@@ -226,7 +225,3 @@ qm_options.adjust_q = 0
         assert_close(edict['elec_14'][0], 65.9137, tol=3E-4)
         assert_close(edict['gb'][0], -80.1406, tol=3E-4)
         assert_close(edict['scf'][0], -11.9100, tol=3E-4)
-
-
-if __name__ == "__main__":
-    unittest.main()

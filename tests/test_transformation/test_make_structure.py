@@ -1,12 +1,10 @@
-from __future__ import print_function
-import unittest
 import pytraj as pt
 from utils import fn
 from pytraj.testing import aa_eq
 from pytraj.testing import cpptraj_test_dir
 
 
-class TestMakeStructure(unittest.TestCase):
+class TestMakeStructure:
     def test_makestructure(self):
         # FIXME: What does this test?
         # https://github.com/Amber-MD/cpptraj/issues/27
@@ -49,7 +47,3 @@ class TestMakeStructure(unittest.TestCase):
         pt.make_structure(traj, "ref:1-13:1-13", ref=ref)
         pt.rmsd(traj, ref=ref)
         aa_eq(traj.xyz, cpp_traj.xyz)
-
-
-if __name__ == "__main__":
-    unittest.main()

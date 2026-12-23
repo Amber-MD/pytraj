@@ -1,11 +1,9 @@
-from __future__ import print_function
-import unittest
 import pytraj as pt
 from utils import fn
 from pytraj.testing import aa_eq
 
 
-class Test(unittest.TestCase):
+class Test:
     def test_0(self):
         traj = pt.iterload(fn('Tc5b.x'), fn('Tc5b.top'))
         # rmsd
@@ -26,7 +24,3 @@ class Test(unittest.TestCase):
             aa_eq(
                 pt.tools.flatten(func(traj, mask=range(0, 7, 2))),
                 pt.tools.flatten(func(traj, mask="@1,3,5,7")))
-
-
-if __name__ == "__main__":
-    unittest.main()

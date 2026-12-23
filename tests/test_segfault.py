@@ -1,5 +1,3 @@
-from __future__ import print_function
-import unittest
 import pytraj as pt
 from utils import fn
 
@@ -11,7 +9,7 @@ try not to get segmentation fault error (due to whatever freaking reason)
 traj = pt.iterload(fn('Tc5b.x'), fn('Tc5b.top'))
 
 
-class Test(unittest.TestCase):
+class Test:
     def test_0(self):
         it = iterframe_master(traj)
 
@@ -45,7 +43,3 @@ class Test(unittest.TestCase):
 
         dslist = da.calc_phi(traj)
         dslist[0]
-
-
-if __name__ == "__main__":
-    unittest.main()

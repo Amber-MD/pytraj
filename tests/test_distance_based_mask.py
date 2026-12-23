@@ -1,6 +1,4 @@
 #!/usr/bin/env python
-from __future__ import print_function
-import unittest
 import numpy as np
 import pytraj as pt
 from pytraj.testing import aa_eq
@@ -9,7 +7,7 @@ from itertools import product
 from utils import fn, tz2_trajin, tz2_top
 
 
-class TestDistanceBasedMask(unittest.TestCase):
+class TestDistanceBasedMask:
     def test_atom_distance(self):
         traj = pt.iterload(tz2_trajin, tz2_top)
         top = traj.top
@@ -70,7 +68,3 @@ class TestDistanceBasedMask(unittest.TestCase):
         all_pairs_smaller = list(product(ca_indices, indices_smaler))
 
         pt.tools.flatten(pt.distance(ref, all_pairs_smaller))
-
-
-if __name__ == "__main__":
-    unittest.main()

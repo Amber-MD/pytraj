@@ -1,6 +1,4 @@
 #!/usr/bin/env python
-from __future__ import print_function
-import unittest
 import numpy as np
 import pytraj as pt
 from pytraj.testing import aa_eq, tempfolder
@@ -9,7 +7,7 @@ from pytraj.testing import aa_eq, tempfolder
 from utils import fn
 
 
-class TestRDF(unittest.TestCase):
+class TestRDF:
     def test_rdf(self):
         traj = pt.iterload(
             fn("tz2.truncoct.nc"),
@@ -177,7 +175,3 @@ class TestRDF(unittest.TestCase):
         assert 'rdf' in data_dict
         aa_eq(data_tuple[0], data_dict['bin_centers'])
         aa_eq(data_tuple[1], data_dict['rdf'])
-
-
-if __name__ == "__main__":
-    unittest.main()

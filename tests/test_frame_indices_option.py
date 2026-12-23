@@ -1,7 +1,5 @@
 #!/usr/bin/env python
 
-from __future__ import print_function
-import unittest
 from pytraj import *
 import numpy as np
 import pytraj as pt
@@ -10,8 +8,8 @@ from pytraj.testing import aa_eq
 from pytraj.analysis.hbond_analysis import DatasetHBond
 
 
-class TestFrameIndices(unittest.TestCase):
-    def setUp(self):
+class TestFrameIndices:
+    def setup_method(self):
         self.traj = pt.iterload(fn('tz2.nc'), fn('tz2.parm7'))
         self.traj_ortho = pt.iterload(
             fn('tz2.ortho.nc'), fn('tz2.ortho.parm7'))
@@ -136,7 +134,3 @@ class TestFrameIndices(unittest.TestCase):
         # make sure that other frames are not affected
         other_indices = list(set(range(10)) - set(indices))
         aa_eq(self.traj[other_indices].xyz, t0[other_indices].xyz)
-
-
-if __name__ == "__main__":
-    unittest.main()

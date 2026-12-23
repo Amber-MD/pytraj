@@ -1,12 +1,10 @@
-from __future__ import print_function
 import pytraj as pt
 from utils import fn
-import unittest
 from pytraj.testing import aa_eq
 import pytest
 
 
-class Test(unittest.TestCase):
+class Test:
     def test_load_from_list(self):
         from glob import glob
         pattern = fn('Test_RemdTraj/rem.nc.*')
@@ -19,7 +17,3 @@ class Test(unittest.TestCase):
         # raise if not find files
         with pytest.raises(ValueError):
             pt.iterload("./data/xyz_cool*.x", traj0.top)
-
-
-if __name__ == "__main__":
-    unittest.main()

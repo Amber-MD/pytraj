@@ -1,13 +1,10 @@
-from __future__ import print_function
-import unittest
-
 from pytraj import io as pt
 from pytraj.testing import aa_eq
 
 from utils import fn
 
 
-class Test(unittest.TestCase):
+class Test:
     def test_0(self):
 
         # create TrajectoryIter (readonly)
@@ -37,7 +34,3 @@ class Test(unittest.TestCase):
         facp.xyz[0, 0, 0] = 501.
         assert facp.xyz[0, 0, 0] == 501.
         assert fa.xyz[0, 0, 0] != 501.
-
-
-if __name__ == "__main__":
-    unittest.main()

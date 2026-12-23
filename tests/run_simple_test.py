@@ -2,7 +2,8 @@
 '''Aim: just make sure pytraj runnable.
 '''
 
-import unittest
+import sys
+import pytest
 from pytraj import *
 import pytraj as pt
 from utils import fn
@@ -15,7 +16,7 @@ from pytraj.core import c_dict
 from pytraj.utils.misc import get_atts
 
 
-class TestRunnable(unittest.TestCase):
+class TestRunnable:
     def test_loading(self):
         traj = pt.load_sample_data('tz2')
         traj[:]
@@ -87,4 +88,4 @@ if __name__ == "__main__":
     from pytraj import show_versions
     show_versions()
     print('')
-    unittest.main()
+    sys.exit(pytest.main([__file__]))

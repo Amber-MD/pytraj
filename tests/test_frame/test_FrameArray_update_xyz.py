@@ -1,12 +1,10 @@
-from __future__ import print_function
-import unittest
 from pytraj import *
 import pytraj as pt
 from utils import fn
 from pytraj.testing import aa_eq
 
 
-class Test(unittest.TestCase):
+class Test:
     def test_0(self):
         import numpy as np
         traj = pt.iterload(fn('Tc5b.x'), fn('Tc5b.top'))
@@ -32,7 +30,3 @@ class Test(unittest.TestCase):
 
         # timing
         np.empty((fa.n_frames, fa.n_atoms, 3))
-
-
-if __name__ == "__main__":
-    unittest.main()

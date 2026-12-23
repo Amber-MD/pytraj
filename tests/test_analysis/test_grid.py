@@ -1,13 +1,11 @@
 #!/usr/bin/env python
-from __future__ import print_function
-import unittest
 import pytraj as pt
 from pytraj.testing import aa_eq
 
 from utils import fn
 
 
-class TestGrid(unittest.TestCase):
+class TestGrid:
     def test_0(self):
         from pytraj.math import Grid
         nx = ny = nz = 3
@@ -21,7 +19,7 @@ class TestGrid(unittest.TestCase):
         assert g._element(0, 0, 0) == value
 
 
-class TestGridAction(unittest.TestCase):
+class TestGridAction:
     def test_action_grid(self):
         from pytraj.all_actions import grid
         traj = pt.load_sample_data("tz2")[:]
@@ -56,7 +54,3 @@ class TestGridAction(unittest.TestCase):
         d_single = grid(traj, " 20 0.5 20 0.5 20 0.5 :WAT@O", frame_indices=[0])
         d_all = grid(traj, " 20 0.5 20 0.5 20 0.5 :WAT@O")
         # FIXME: how to test frame_inddices?
-
-
-if __name__ == "__main__":
-    unittest.main()

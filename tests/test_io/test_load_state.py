@@ -1,6 +1,4 @@
 #!/usr/bin/env python
-from __future__ import print_function
-import unittest
 import pytraj as pt
 from utils import fn
 from pytraj.testing import aa_eq
@@ -8,7 +6,7 @@ from pytraj import load_batch
 import pytest
 
 
-class TestState(unittest.TestCase):
+class TestState:
     def test_loading(self):
         for frame_slice in [(0, -1, 1), (0, 8, 2), (3, 9, 3)]:
             traj = pt.iterload(
@@ -54,7 +52,3 @@ class TestState(unittest.TestCase):
 
         with pytest.raises(ValueError):
             load_batch(t0, text)
-
-
-if __name__ == "__main__":
-    unittest.main()

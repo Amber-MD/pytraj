@@ -1,11 +1,9 @@
 #!/usr/bin/env python
-from __future__ import print_function
-import unittest
 import pytraj as pt
 from utils import fn
 
 
-class TestSegmetationFault(unittest.TestCase):
+class TestSegmetationFault:
     def test_issue807(self):
         # files are provided by Chris Lee
         traj = pt.iterload(

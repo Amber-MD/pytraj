@@ -1,11 +1,10 @@
-import unittest
 from pytraj import adict
 import pytraj as pt
 from utils import fn
 from pytraj.datasets.c_datasetlist import DatasetList as CpptrajDatasetList
 
 
-class Test(unittest.TestCase):
+class Test:
     def test_0(self):
         traj = pt.iterload(fn('Tc5b.x'), fn('Tc5b.top'))
 
@@ -45,7 +44,3 @@ class Test(unittest.TestCase):
         act2.setup(traj.top)
         act2.compute(traj.iterframe(stop=5))
         assert act2.n_frames == 5
-
-
-if __name__ == "__main__":
-    unittest.main()

@@ -1,12 +1,10 @@
-from __future__ import print_function
-import unittest
 import pytraj as pt
 from utils import fn
 from pytraj.testing import aa_eq
 import pytest
 
 
-class TestReplicateCell(unittest.TestCase):
+class TestReplicateCell:
     def test_vs_cpptraj(self):
         traj = pt.iterload(
             fn('tz2.ortho.nc'), fn('tz2.ortho.parm7'), frame_slice=[(0, 1)])
@@ -30,7 +28,3 @@ class TestReplicateCell(unittest.TestCase):
 
         with pytest.raises(ValueError):
             pt.replicate_cell(traj, direction=traj[0])
-
-
-if __name__ == "__main__":
-    unittest.main()
